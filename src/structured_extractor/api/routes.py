@@ -1,6 +1,7 @@
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import PlainTextResponse
 
 from structured_extractor.metrics import metrics
 from structured_extractor.models.product import (
@@ -18,11 +19,10 @@ async def healthz() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@router.get("/metrics")
-async def get_metrics(request: Request) -> str:
+@router.get("/metrics", response_class=PlainTextResponse)
+async def get_metrics(request: Request) -> PlainTextResponse:
     reg = request.app.state.metrics
-    text: str = reg.prometheus_text()
-    return text
+    return PlainTextResponse(reg.prometheus_text(), media_type="text/plain; version=0.0.4")
 
 
 @router.post("/extract", response_model=ExtractResponse)

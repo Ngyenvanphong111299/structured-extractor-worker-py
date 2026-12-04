@@ -15,7 +15,14 @@ Use this JSON schema (field names and types):
   "weight": {"value": number, "unit": "g"|"kg"|"lb"|"oz"}|null,
   "category": string|null
 }
-Infer missing optional fields as null or empty collections. Normalize currency to ISO 4217 codes."""
+Rules:
+- Put standalone lines such as "Color: ..." or "Material: ..." in product "attributes"
+  with lowercase keys ("color", "material"). Do not create a variant row for color alone.
+- Use "variants" only when the text lists explicit sellable options (e.g. "Variant: Small").
+  The variant "name" is the option label (Small/Large); do not add a separate size field
+  on variant.attributes when the name already encodes size.
+- Infer missing optional fields as null or empty collections.
+- Normalize currency to ISO 4217 codes."""
 
 
 def build_user_prompt(source_text: str) -> str:

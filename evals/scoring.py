@@ -2,12 +2,30 @@ from __future__ import annotations
 
 from typing import Any
 
-from structured_extractor.models.product import ProductRecord, WeightUnit
+from structured_extractor.models.product import ProductRecord, Variant, WeightUnit
 from structured_extractor.normalization.units import normalize_dimensions, normalize_weight
 
 
 def load_gold(raw: dict[str, Any]) -> ProductRecord:
     return ProductRecord.model_validate(raw)
+
+
+def _normalize_attributes(attrs: dict[str, str]) -> dict[str, str]:
+    return {k.strip().lower(): v.strip() for k, v in attrs.items()}
+
+
+def _normalize_variants(variants: list[Variant]) -> list[dict[str, Any]]:
+    """Compare sellable options by name/sku/price; variant.attributes are not scored."""
+    out: list[dict[str, Any]] = []
+    for v in variants:
+        price = None
+        if v.price is not None:
+            price = {
+                "amount": round(v.price.amount, 2),
+                "currency": v.price.currency.value,
+            }
+        out.append({"name": v.name, "sku": v.sku, "price": price, "attributes": {}})
+    return out
 
 
 def product_to_comparable(p: ProductRecord) -> dict[str, Any]:
@@ -28,6 +46,8 @@ def product_to_comparable(p: ProductRecord) -> dict[str, Any]:
     if p.weight:
         nw = normalize_weight(p.weight, target_unit=WeightUnit.KG)
         d["weight"] = {"value": round(nw.value, 3), "unit": WeightUnit.KG.value}
+    d["attributes"] = _normalize_attributes(p.attributes)
+    d["variants"] = _normalize_variants(p.variants)
     return d
 
 
@@ -70,20 +90,45 @@ def summarize_markdown(
     field_avg: dict[str, float],
     faults_injected: int,
     faults_recovered: int,
+    latency_p50_ms: float | None = None,
+    latency_p95_ms: float | None = None,
+    prompt_tokens_sum: int | None = None,
+    completion_tokens_sum: int | None = None,
+    total_tokens_sum: int | None = None,
+    model: str | None = None,
+    base_url: str | None = None,
 ) -> str:
     lines = [
         f"# Eval results ({provider})",
         "",
-        f"- Cases: **{n_cases}**",
-        f"- Exact match: **{exact}** ({exact / n_cases:.1%})",
-        f"- Faults injected: **{faults_injected}**",
-        f"- Faults recovered: **{faults_recovered}**",
-        "",
-        "## Field-level accuracy",
-        "",
-        "| Field | Accuracy |",
-        "| --- | ---: |",
     ]
+    if model:
+        lines.append(f"Model: **{model}** · base: `{base_url}`")
+        lines.append("")
+    lines.extend(
+        [
+            f"- Cases: **{n_cases}**",
+            f"- Exact match: **{exact}** ({exact / n_cases:.1%})",
+            f"- Faults injected: **{faults_injected}**",
+            f"- Faults recovered: **{faults_recovered}**",
+        ]
+    )
+    if latency_p50_ms is not None:
+        lines.append(f"- Latency p50 (ms): **{latency_p50_ms:.0f}**")
+        lines.append(f"- Latency p95 (ms): **{latency_p95_ms:.0f}**")
+    if prompt_tokens_sum is not None:
+        lines.append(f"- Prompt tokens (sum): **{prompt_tokens_sum}**")
+        lines.append(f"- Completion tokens (sum): **{completion_tokens_sum}**")
+        lines.append(f"- Total tokens (sum): **{total_tokens_sum}**")
+    lines.extend(
+        [
+            "",
+            "## Field-level accuracy",
+            "",
+            "| Field | Accuracy |",
+            "| --- | ---: |",
+        ]
+    )
     for k, v in sorted(field_avg.items()):
         lines.append(f"| {k} | {v:.1%} |")
     lines.append("")

@@ -8,8 +8,8 @@ class Settings(BaseSettings):
 
     llm_provider: str = "mock"
     minimax_api_key: str | None = None
-    minimax_base_url: str = "https://api.minimax.chat/v1"
-    minimax_model: str = "abab6.5s-chat"
+    minimax_base_url: str = "https://api.minimax.io/v1"
+    minimax_model: str = "MiniMax-M3.1-Flash"
 
     database_url: str | None = None
     log_level: str = "INFO"
@@ -27,3 +27,7 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
+
+def clear_settings_cache() -> None:
+    get_settings.cache_clear()

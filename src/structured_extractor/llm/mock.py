@@ -33,7 +33,8 @@ class MockLLMClient(LLMClient):
         await asyncio.sleep(min(0.01, timeout * 0.001))
 
         if self.fault_mode == "timeout" and self._attempt <= self.fault_after_attempt:
-            await asyncio.sleep(timeout + 1.0)
+            # Exceeds service-level asyncio.wait_for deadline.
+            await asyncio.sleep(max(timeout * 4.0, timeout + 5.0))
 
         if self.fault_mode == "broken_json" and self._attempt <= self.fault_after_attempt:
             return LLMCompletionResult(
@@ -195,26 +196,11 @@ def _find_variants(text: str) -> list[dict[str, Any]]:
 
 
 def _find_attributes(text: str) -> dict[str, str]:
-    skip = {
-        "brand",
-        "sku",
-        "price",
-        "category",
-        "variant",
-        "product",
-        "item",
-        "color",
-        "material",
-    }
     attrs: dict[str, str] = {}
-    for line in text.splitlines():
-        m = re.match(r"^\s*([A-Za-z][\w\s]{0,24})\s*:\s*([^\n;]+)\s*$", line)
-        if not m:
-            continue
-        key = m.group(1).strip().lower()
-        if key in skip:
-            continue
-        val = m.group(2).strip()
-        if len(val) < 80:
-            attrs[key] = val
+    color = re.search(r"^color\s*:\s*([^\n]+)", text, re.I | re.M)
+    if color:
+        attrs["color"] = color.group(1).strip()
+    material = re.search(r"^material\s*:\s*([^\n]+)", text, re.I | re.M)
+    if material:
+        attrs["material"] = material.group(1).strip()
     return attrs

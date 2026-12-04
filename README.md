@@ -30,6 +30,8 @@ flowchart LR
 | --- | --- | --- |
 | Schema | Pydantic v2 `ProductRecord` | Validation at the boundary; clear JSON schema for the LLM |
 | LLM errors | Tenacity exponential backoff + jitter | Handles 429/5xx without custom sleep loops |
+| Retry budget | 3 validation attempts × 3 transport retries each | Documented in `extraction/service.py` module docstring |
+| Eval gold | Color/Material in `attributes`; variants name-only | Matches prompt rules; variant `attributes` not scored |
 | Invalid JSON | Repair re-prompt with validation errors | Improves structured output without silent failures |
 | Jobs | In-process queue + SQLAlchemy | Simple portfolio scope; Postgres-ready URL |
 | Logging | `structlog` JSON | One line per attempt with `request_id`, `prompt_version`, latency, tokens |
@@ -81,8 +83,8 @@ See `.env.example`. Important variables:
 | --- | --- |
 | `LLM_PROVIDER` | `mock` (default) or `minimax` |
 | `MINIMAX_API_KEY` | Required for live MiniMax calls; never commit |
-| `MINIMAX_BASE_URL` | OpenAI-compatible base URL |
-| `MINIMAX_MODEL` | Model name |
+| `MINIMAX_BASE_URL` | Default `https://api.minimax.io/v1` |
+| `MINIMAX_MODEL` | Default `MiniMax-M3.1-Flash` |
 | `DATABASE_URL` | Optional; defaults to SQLite file under `./data/` |
 
 ## Development
@@ -99,12 +101,18 @@ make eval-mock  # offline eval + fault injection
 
 ```bash
 export MINIMAX_API_KEY='your-key-here'
-export MINIMAX_BASE_URL='https://api.minimax.chat/v1'   # if needed
-export MINIMAX_MODEL='abab6.5s-chat'                      # if needed
+export MINIMAX_BASE_URL='https://api.minimax.io/v1'      # optional override
+export MINIMAX_MODEL='MiniMax-M3.1-Flash'                 # optional override
 make eval-minimax
 ```
 
-Results are written to `evals/results/latest-minimax.json` and `.md`.
+Results are written to `evals/results/latest-minimax.json` and `.md` (gitignored). The runner reports exact-match accuracy, field scores, latency p50/p95, and token sums.
+
+### Eval gold conventions
+
+- Every fixture includes either `Color: ...` or `Material: ...`; gold stores them under product `attributes` with lowercase keys.
+- Color is an **attribute**, not a variant. `variants` appear only when the text lists `Variant: Small` / `Large` (name encodes size; no `size` attribute on variants).
+- Scoring compares variant `name` / `sku` / `price` only (variant `attributes` are ignored for fairness).
 
 ## Eval results (mock)
 

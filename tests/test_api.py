@@ -17,7 +17,9 @@ def client(tmp_path, monkeypatch):
 
 def test_healthz_and_metrics(client) -> None:
     assert client.get("/healthz").json()["status"] == "ok"
-    assert "extract_requests_total" in client.get("/metrics").text
+    metrics_resp = client.get("/metrics")
+    assert "extract_requests_total" in metrics_resp.text
+    assert metrics_resp.headers["content-type"].startswith("text/plain")
 
 
 def test_extract_sync(client) -> None:

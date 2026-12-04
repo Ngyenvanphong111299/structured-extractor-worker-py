@@ -36,8 +36,11 @@ class MinimaxLLMClient(LLMClient):
             "response_format": {"type": "json_object"},
             "temperature": 0,
         }
-        async with httpx.AsyncClient(timeout=timeout) as client:
-            resp = await client.post(url, headers=headers, json=payload)
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(timeout)) as client:
+                resp = await client.post(url, headers=headers, json=payload)
+        except httpx.TimeoutException as exc:
+            raise TimeoutError("minimax_http_timeout") from exc
         if resp.status_code == 429 or resp.status_code >= 500:
             raise MinimaxAPIError(resp.status_code, resp.text[:500])
         resp.raise_for_status()

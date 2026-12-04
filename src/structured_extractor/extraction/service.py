@@ -1,3 +1,13 @@
+"""Extraction orchestration with nested retry budget.
+
+Outer loop (``llm_max_retries``, default 3): validation repair — each failed JSON/
+schema attempt triggers a repair re-prompt on the next iteration.
+
+Inner loop (3 transport attempts per outer iteration): exponential backoff with jitter
+for retryable transport errors (HTTP 429/5xx, mock rate limits, timeouts).
+"""
+
+import asyncio
 import json
 import time
 import uuid
@@ -28,6 +38,8 @@ from structured_extractor.models.product import ExtractResponse, ProductRecord
 from structured_extractor.normalization.units import normalize_dimensions
 
 logger = structlog.get_logger()
+
+_TRANSPORT_ATTEMPTS = 3
 
 
 class ExtractionService:
@@ -113,8 +125,8 @@ class ExtractionService:
         attempt: int,
     ) -> LLMCompletionResult:
         async for transport_try in AsyncRetrying(
-            stop=stop_after_attempt(3),
-            wait=wait_exponential_jitter(initial=0.3, max=6.0),
+            stop=stop_after_attempt(_TRANSPORT_ATTEMPTS),
+            wait=wait_exponential_jitter(multiplier=0.3, max=6.0),
             retry=retry_if_exception_type((MinimaxAPIError, MockRateLimitError, TimeoutError)),
             reraise=True,
         ):
@@ -122,11 +134,23 @@ class ExtractionService:
                 sub = transport_try.retry_state.attempt_number
                 t0 = time.perf_counter()
                 try:
-                    out = await self.llm.complete_json(
-                        system_prompt=system_prompt,
-                        user_prompt=user_prompt,
+                    out = await asyncio.wait_for(
+                        self.llm.complete_json(
+                            system_prompt=system_prompt,
+                            user_prompt=user_prompt,
+                            timeout=self.settings.extract_timeout_seconds,
+                        ),
                         timeout=self.settings.extract_timeout_seconds,
                     )
+                except TimeoutError as exc:
+                    logger.warning(
+                        "llm_call_failed",
+                        attempt=attempt,
+                        transport_sub_attempt=sub,
+                        error_class="TimeoutError",
+                        latency_ms=(time.perf_counter() - t0) * 1000,
+                    )
+                    raise TimeoutError("llm_complete_timeout") from exc
                 except Exception as exc:
                     logger.warning(
                         "llm_call_failed",
@@ -149,6 +173,8 @@ class ExtractionService:
 
     def _post_normalize(self, product: ProductRecord) -> ProductRecord:
         data = product.model_dump()
+        if product.attributes:
+            data["attributes"] = {k.lower(): v.strip() for k, v in product.attributes.items()}
         if product.dimensions:
             data["dimensions"] = normalize_dimensions(product.dimensions).model_dump()
         if product.weight:

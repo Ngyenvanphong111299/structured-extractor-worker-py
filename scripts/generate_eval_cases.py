@@ -39,7 +39,6 @@ def case(i: int) -> dict:
     sku = f"SKU-{brand.split()[0].upper()}-{1000 + i}"
     price = round(rng.uniform(9.5, 499.0), 2)
     currency = rng.choice(["USD", "EUR", "GBP", "VND", "CAD"])
-    sym = {"$": "USD", "€": "EUR", "£": "GBP"} if currency in {"USD", "EUR", "GBP"} else {}
     price_txt = (
         f"${price}"
         if currency == "USD"
@@ -55,20 +54,26 @@ def case(i: int) -> dict:
         else ""
     )
     title = f"{brand} Series {i} Premium Item"
-    variants = []
+    variants: list[dict] = []
     if i % 5 == 0:
         variants = [
             {"name": "Small", "sku": None, "price": None, "attributes": {}},
             {"name": "Large", "sku": None, "price": None, "attributes": {}},
         ]
+    if i % 2 == 0:
+        attr_line = "Color: Midnight"
+        attributes = {"color": "Midnight"}
+    else:
+        attr_line = "Material: Recycled nylon"
+        attributes = {"material": "Recycled nylon"}
     text_parts = [
-        f"EMAIL FORWARD — please list this sku asap",
+        "EMAIL FORWARD — please list this sku asap",
         f"Product: {title}",
         f"Brand: {brand}",
         f"Item #{sku}",
         f"Price: {price_txt} (list)",
         f"Category: {category}",
-        f"Color: Midnight" if i % 2 == 0 else "Material: Recycled nylon",
+        attr_line,
     ]
     if dims:
         text_parts.append(f"Dims {dims}")
@@ -83,7 +88,7 @@ def case(i: int) -> dict:
         "sku": sku,
         "price": {"amount": price, "currency": currency},
         "variants": variants,
-        "attributes": {},
+        "attributes": attributes,
         "dimensions": None,
         "weight": {"value": w_val, "unit": w_unit},
         "category": category,

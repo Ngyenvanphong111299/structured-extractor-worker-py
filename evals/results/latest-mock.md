@@ -2,8 +2,10 @@
 
 - Cases: **55**
 - Exact match: **55** (100.0%)
-- Faults injected: **9**
-- Faults recovered: **9**
+- Faults injected: **12**
+- Faults recovered: **12**
+- Latency p50 (ms): **1**
+- Latency p95 (ms): **1233**
 
 ## Field-level accuracy
 

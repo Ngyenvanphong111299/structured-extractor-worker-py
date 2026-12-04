@@ -1,7 +1,8 @@
 {
   "provider": "mock",
-  "timestamp": "2026-12-04T03:29:55.502606+00:00",
+  "timestamp": "2026-12-04T03:43:39.011272+00:00",
   "n_cases": 55,
+  "scored_cases": 55,
   "exact_match_count": 55,
   "exact_match_rate": 1.0,
   "field_accuracy": {
@@ -15,9 +16,13 @@
     "weight": 1.0,
     "category": 1.0
   },
-  "faults_injected": 9,
-  "faults_recovered": 9,
-  "elapsed_seconds": 4.34,
+  "field_accuracy_overall": 1.0,
+  "faults_injected": 12,
+  "faults_recovered": 12,
+  "latency_p50_ms": 1.4313860001493595,
+  "latency_p95_ms": 1232.7993472000571,
+  "latency_mean_ms": 128.13474899999372,
+  "elapsed_seconds": 7.05,
   "cases": [
     {
       "id": "case_001",
@@ -42,7 +47,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 22.0,
           "width": 51.0,
@@ -64,7 +71,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 22.0,
           "width": 51.0,
@@ -78,6 +87,7 @@
         "category": "Home > Furniture"
       },
       "attempts": 2,
+      "latency_ms": 4.665941999974166,
       "fault_mode": "broken_json"
     },
     {
@@ -103,7 +113,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 75.0,
           "width": 14.0,
@@ -125,7 +137,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 75.0,
           "width": 14.0,
@@ -139,6 +153,7 @@
         "category": "Electronics > Audio"
       },
       "attempts": 2,
+      "latency_ms": 2.6558060000070327,
       "fault_mode": "missing_fields"
     },
     {
@@ -164,7 +179,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 72.0,
           "width": 58.0,
@@ -186,7 +203,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 72.0,
           "width": 58.0,
@@ -200,6 +219,7 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
+      "latency_ms": 636.6208620000862,
       "fault_mode": "429"
     },
     {
@@ -225,7 +245,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 35.0,
           "width": 43.0,
@@ -247,7 +269,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 35.0,
           "width": 43.0,
@@ -260,8 +284,9 @@
         },
         "category": "Pet > Food"
       },
-      "attempts": 2,
-      "fault_mode": "broken_json"
+      "attempts": 1,
+      "latency_ms": 1435.012860000029,
+      "fault_mode": "timeout"
     },
     {
       "id": "case_005",
@@ -299,7 +324,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 77.0,
           "width": 11.0,
@@ -334,7 +361,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 77.0,
           "width": 11.0,
@@ -348,7 +377,8 @@
         "category": "Sports > Running"
       },
       "attempts": 2,
-      "fault_mode": "missing_fields"
+      "latency_ms": 2.6374349999969127,
+      "fault_mode": "broken_json"
     },
     {
       "id": "case_006",
@@ -373,7 +403,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 49.0,
           "width": 77.0,
@@ -395,7 +427,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 49.0,
           "width": 77.0,
@@ -408,8 +442,9 @@
         },
         "category": "Office > Desks"
       },
-      "attempts": 1,
-      "fault_mode": "429"
+      "attempts": 2,
+      "latency_ms": 3.076735000036024,
+      "fault_mode": "missing_fields"
     },
     {
       "id": "case_007",
@@ -434,7 +469,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 38.0,
           "width": 68.0,
@@ -456,7 +493,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 38.0,
           "width": 68.0,
@@ -469,8 +508,9 @@
         },
         "category": "Garden > Tools"
       },
-      "attempts": 2,
-      "fault_mode": "broken_json"
+      "attempts": 1,
+      "latency_ms": 746.8463039999733,
+      "fault_mode": "429"
     },
     {
       "id": "case_008",
@@ -495,7 +535,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 80.0,
           "width": 10.0,
@@ -517,7 +559,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 80.0,
           "width": 10.0,
@@ -530,8 +574,9 @@
         },
         "category": "Outdoor > Backpacks"
       },
-      "attempts": 2,
-      "fault_mode": "missing_fields"
+      "attempts": 1,
+      "latency_ms": 1609.1247670000257,
+      "fault_mode": "timeout"
     },
     {
       "id": "case_009",
@@ -556,7 +601,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": null,
         "weight": {
           "value": 6.19,
@@ -573,7 +620,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": null,
         "weight": {
           "value": 6.19,
@@ -581,8 +630,9 @@
         },
         "category": "Home > Furniture"
       },
-      "attempts": 1,
-      "fault_mode": "429"
+      "attempts": 2,
+      "latency_ms": 2.7676540000811656,
+      "fault_mode": "broken_json"
     },
     {
       "id": "case_010",
@@ -620,7 +670,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 10.0,
           "width": 54.0,
@@ -655,7 +707,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 10.0,
           "width": 54.0,
@@ -668,8 +722,9 @@
         },
         "category": "Electronics > Audio"
       },
-      "attempts": 1,
-      "fault_mode": null
+      "attempts": 2,
+      "latency_ms": 2.691599000172573,
+      "fault_mode": "missing_fields"
     },
     {
       "id": "case_011",
@@ -694,7 +749,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": null,
         "weight": {
           "value": 7.17,
@@ -711,7 +768,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": null,
         "weight": {
           "value": 7.17,
@@ -720,7 +779,8 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
-      "fault_mode": null
+      "latency_ms": 1178.3146600000691,
+      "fault_mode": "429"
     },
     {
       "id": "case_012",
@@ -745,7 +805,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 13.0,
           "width": 54.0,
@@ -767,7 +829,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 13.0,
           "width": 54.0,
@@ -781,7 +845,8 @@
         "category": "Pet > Food"
       },
       "attempts": 1,
-      "fault_mode": null
+      "latency_ms": 1359.9302840000291,
+      "fault_mode": "timeout"
     },
     {
       "id": "case_013",
@@ -806,7 +871,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 22.0,
           "width": 64.0,
@@ -828,7 +895,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 22.0,
           "width": 64.0,
@@ -842,6 +911,7 @@
         "category": "Sports > Running"
       },
       "attempts": 1,
+      "latency_ms": 1.5518760001214105,
       "fault_mode": null
     },
     {
@@ -867,7 +937,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 18.0,
           "width": 40.0,
@@ -889,7 +961,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 18.0,
           "width": 40.0,
@@ -903,6 +977,7 @@
         "category": "Office > Desks"
       },
       "attempts": 1,
+      "latency_ms": 1.4712459999373095,
       "fault_mode": null
     },
     {
@@ -941,7 +1016,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 27.0,
           "width": 39.0,
@@ -976,7 +1053,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 27.0,
           "width": 39.0,
@@ -990,6 +1069,7 @@
         "category": "Garden > Tools"
       },
       "attempts": 1,
+      "latency_ms": 1.495996999892668,
       "fault_mode": null
     },
     {
@@ -1015,7 +1095,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 50.0,
           "width": 32.0,
@@ -1037,7 +1119,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 50.0,
           "width": 32.0,
@@ -1051,6 +1135,7 @@
         "category": "Outdoor > Backpacks"
       },
       "attempts": 1,
+      "latency_ms": 1.5032810001684993,
       "fault_mode": null
     },
     {
@@ -1076,7 +1161,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": null,
         "weight": {
           "value": 1.37,
@@ -1093,7 +1180,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": null,
         "weight": {
           "value": 1.37,
@@ -1102,6 +1191,7 @@
         "category": "Home > Furniture"
       },
       "attempts": 1,
+      "latency_ms": 1.3875419999749283,
       "fault_mode": null
     },
     {
@@ -1127,7 +1217,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 1.24,
@@ -1144,7 +1236,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 1.24,
@@ -1153,6 +1247,7 @@
         "category": "Electronics > Audio"
       },
       "attempts": 1,
+      "latency_ms": 1.3767709999683575,
       "fault_mode": null
     },
     {
@@ -1178,7 +1273,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 22.0,
           "width": 43.0,
@@ -1200,7 +1297,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 22.0,
           "width": 43.0,
@@ -1214,6 +1313,7 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
+      "latency_ms": 1.4313860001493595,
       "fault_mode": null
     },
     {
@@ -1252,7 +1352,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 50.0,
           "width": 62.0,
@@ -1287,7 +1389,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 50.0,
           "width": 62.0,
@@ -1301,6 +1405,7 @@
         "category": "Pet > Food"
       },
       "attempts": 1,
+      "latency_ms": 1.4936630000192963,
       "fault_mode": null
     },
     {
@@ -1326,7 +1431,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": null,
         "weight": {
           "value": 2.09,
@@ -1343,7 +1450,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": null,
         "weight": {
           "value": 2.09,
@@ -1352,6 +1461,7 @@
         "category": "Sports > Running"
       },
       "attempts": 1,
+      "latency_ms": 1.3946909998594492,
       "fault_mode": null
     },
     {
@@ -1377,7 +1487,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 5.8,
@@ -1394,7 +1506,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 5.8,
@@ -1403,6 +1517,7 @@
         "category": "Office > Desks"
       },
       "attempts": 1,
+      "latency_ms": 1.374128999941604,
       "fault_mode": null
     },
     {
@@ -1428,7 +1543,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 52.0,
           "width": 56.0,
@@ -1450,7 +1567,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 52.0,
           "width": 56.0,
@@ -1464,6 +1583,7 @@
         "category": "Garden > Tools"
       },
       "attempts": 1,
+      "latency_ms": 1.5986509999947884,
       "fault_mode": null
     },
     {
@@ -1489,7 +1609,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 1.72,
@@ -1506,7 +1628,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 1.72,
@@ -1515,6 +1639,7 @@
         "category": "Outdoor > Backpacks"
       },
       "attempts": 1,
+      "latency_ms": 1.3723019999360986,
       "fault_mode": null
     },
     {
@@ -1553,7 +1678,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 42.0,
           "width": 43.0,
@@ -1588,7 +1715,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 42.0,
           "width": 43.0,
@@ -1602,6 +1731,7 @@
         "category": "Home > Furniture"
       },
       "attempts": 1,
+      "latency_ms": 1.4318839998850308,
       "fault_mode": null
     },
     {
@@ -1627,7 +1757,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 42.0,
           "width": 61.0,
@@ -1649,7 +1781,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 42.0,
           "width": 61.0,
@@ -1663,6 +1797,7 @@
         "category": "Electronics > Audio"
       },
       "attempts": 1,
+      "latency_ms": 1.4147529998354003,
       "fault_mode": null
     },
     {
@@ -1688,7 +1823,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 33.0,
           "width": 13.0,
@@ -1710,7 +1847,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 33.0,
           "width": 13.0,
@@ -1724,6 +1863,7 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
+      "latency_ms": 1.4145410000310221,
       "fault_mode": null
     },
     {
@@ -1749,7 +1889,9 @@
           "currency": "VND"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 78.0,
           "width": 28.0,
@@ -1771,7 +1913,9 @@
           "currency": "VND"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 78.0,
           "width": 28.0,
@@ -1785,6 +1929,7 @@
         "category": "Pet > Food"
       },
       "attempts": 1,
+      "latency_ms": 1.4243380001062178,
       "fault_mode": null
     },
     {
@@ -1810,7 +1955,9 @@
           "currency": "VND"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 74.0,
           "width": 32.0,
@@ -1832,7 +1979,9 @@
           "currency": "VND"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 74.0,
           "width": 32.0,
@@ -1846,6 +1995,7 @@
         "category": "Sports > Running"
       },
       "attempts": 1,
+      "latency_ms": 1.4238849998946534,
       "fault_mode": null
     },
     {
@@ -1884,7 +2034,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 46.0,
           "width": 51.0,
@@ -1919,7 +2071,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 46.0,
           "width": 51.0,
@@ -1933,6 +2087,7 @@
         "category": "Office > Desks"
       },
       "attempts": 1,
+      "latency_ms": 1.4310659998955089,
       "fault_mode": null
     },
     {
@@ -1958,7 +2113,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 72.0,
           "width": 21.0,
@@ -1980,7 +2137,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 72.0,
           "width": 21.0,
@@ -1994,6 +2153,7 @@
         "category": "Garden > Tools"
       },
       "attempts": 1,
+      "latency_ms": 1.4249640000798536,
       "fault_mode": null
     },
     {
@@ -2019,7 +2179,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 2.65,
@@ -2036,7 +2198,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 2.65,
@@ -2045,6 +2209,7 @@
         "category": "Outdoor > Backpacks"
       },
       "attempts": 1,
+      "latency_ms": 1.411000999951284,
       "fault_mode": null
     },
     {
@@ -2070,7 +2235,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 55.0,
           "width": 45.0,
@@ -2092,7 +2259,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 55.0,
           "width": 45.0,
@@ -2106,6 +2275,7 @@
         "category": "Home > Furniture"
       },
       "attempts": 1,
+      "latency_ms": 1.4218779999737308,
       "fault_mode": null
     },
     {
@@ -2131,7 +2301,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 62.0,
           "width": 46.0,
@@ -2153,7 +2325,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 62.0,
           "width": 46.0,
@@ -2167,6 +2341,7 @@
         "category": "Electronics > Audio"
       },
       "attempts": 1,
+      "latency_ms": 1.4001229999394127,
       "fault_mode": null
     },
     {
@@ -2205,7 +2380,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 22.0,
           "width": 69.0,
@@ -2240,7 +2417,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 22.0,
           "width": 69.0,
@@ -2254,6 +2433,7 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
+      "latency_ms": 1.445482000008269,
       "fault_mode": null
     },
     {
@@ -2279,7 +2459,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 5.34,
@@ -2296,7 +2478,9 @@
           "currency": "USD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 5.34,
@@ -2305,6 +2489,7 @@
         "category": "Pet > Food"
       },
       "attempts": 1,
+      "latency_ms": 1.370143000031021,
       "fault_mode": null
     },
     {
@@ -2330,7 +2515,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 20.0,
           "width": 37.0,
@@ -2352,7 +2539,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 20.0,
           "width": 37.0,
@@ -2366,6 +2555,7 @@
         "category": "Sports > Running"
       },
       "attempts": 1,
+      "latency_ms": 1.4148490001844038,
       "fault_mode": null
     },
     {
@@ -2391,7 +2581,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 21.0,
           "width": 46.0,
@@ -2413,7 +2605,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 21.0,
           "width": 46.0,
@@ -2427,6 +2621,7 @@
         "category": "Office > Desks"
       },
       "attempts": 1,
+      "latency_ms": 1.4126180001312605,
       "fault_mode": null
     },
     {
@@ -2452,7 +2647,9 @@
           "currency": "VND"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": null,
         "weight": {
           "value": 3.59,
@@ -2469,7 +2666,9 @@
           "currency": "VND"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": null,
         "weight": {
           "value": 3.59,
@@ -2478,6 +2677,7 @@
         "category": "Garden > Tools"
       },
       "attempts": 1,
+      "latency_ms": 1.4084950000778917,
       "fault_mode": null
     },
     {
@@ -2516,7 +2716,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 2.36,
@@ -2546,7 +2748,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 2.36,
@@ -2555,6 +2759,7 @@
         "category": "Outdoor > Backpacks"
       },
       "attempts": 1,
+      "latency_ms": 2.9408799998691393,
       "fault_mode": null
     },
     {
@@ -2580,7 +2785,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 51.0,
           "width": 10.0,
@@ -2602,7 +2809,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 51.0,
           "width": 10.0,
@@ -2616,6 +2825,7 @@
         "category": "Home > Furniture"
       },
       "attempts": 1,
+      "latency_ms": 1.4668209998944803,
       "fault_mode": null
     },
     {
@@ -2641,7 +2851,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 7.11,
@@ -2658,7 +2870,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 7.11,
@@ -2667,6 +2881,7 @@
         "category": "Electronics > Audio"
       },
       "attempts": 1,
+      "latency_ms": 1.4051529999505874,
       "fault_mode": null
     },
     {
@@ -2692,7 +2907,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 55.0,
           "width": 80.0,
@@ -2714,7 +2931,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 55.0,
           "width": 80.0,
@@ -2728,6 +2947,7 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
+      "latency_ms": 1.422755999783476,
       "fault_mode": null
     },
     {
@@ -2753,7 +2973,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 80.0,
           "width": 53.0,
@@ -2775,7 +2997,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 80.0,
           "width": 53.0,
@@ -2789,6 +3013,7 @@
         "category": "Pet > Food"
       },
       "attempts": 1,
+      "latency_ms": 1.428884000006292,
       "fault_mode": null
     },
     {
@@ -2827,7 +3052,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 28.0,
           "width": 10.0,
@@ -2862,7 +3089,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 28.0,
           "width": 10.0,
@@ -2876,6 +3105,7 @@
         "category": "Sports > Running"
       },
       "attempts": 1,
+      "latency_ms": 1.4711950000219076,
       "fault_mode": null
     },
     {
@@ -2901,7 +3131,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 13.0,
           "width": 28.0,
@@ -2923,7 +3155,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 13.0,
           "width": 28.0,
@@ -2937,6 +3171,7 @@
         "category": "Office > Desks"
       },
       "attempts": 1,
+      "latency_ms": 1.3963309997961915,
       "fault_mode": null
     },
     {
@@ -2962,7 +3197,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 54.0,
           "width": 70.0,
@@ -2984,7 +3221,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 54.0,
           "width": 70.0,
@@ -2998,6 +3237,7 @@
         "category": "Garden > Tools"
       },
       "attempts": 1,
+      "latency_ms": 1.4031470000190893,
       "fault_mode": null
     },
     {
@@ -3023,7 +3263,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 1.22,
@@ -3040,7 +3282,9 @@
           "currency": "EUR"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": null,
         "weight": {
           "value": 1.22,
@@ -3049,6 +3293,7 @@
         "category": "Outdoor > Backpacks"
       },
       "attempts": 1,
+      "latency_ms": 1.3904830000228685,
       "fault_mode": null
     },
     {
@@ -3074,7 +3319,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 11.0,
           "width": 18.0,
@@ -3096,7 +3343,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 11.0,
           "width": 18.0,
@@ -3110,6 +3359,7 @@
         "category": "Home > Furniture"
       },
       "attempts": 1,
+      "latency_ms": 1.4243729999634525,
       "fault_mode": null
     },
     {
@@ -3148,7 +3398,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 22.0,
           "width": 31.0,
@@ -3183,7 +3435,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 22.0,
           "width": 31.0,
@@ -3197,6 +3451,7 @@
         "category": "Electronics > Audio"
       },
       "attempts": 1,
+      "latency_ms": 1.4475640000455314,
       "fault_mode": null
     },
     {
@@ -3222,7 +3477,9 @@
           "currency": "VND"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 61.0,
           "width": 39.0,
@@ -3244,7 +3501,9 @@
           "currency": "VND"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 61.0,
           "width": 39.0,
@@ -3258,6 +3517,7 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
+      "latency_ms": 1.4417859999866778,
       "fault_mode": null
     },
     {
@@ -3283,7 +3543,9 @@
           "currency": "VND"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 54.0,
           "width": 78.0,
@@ -3305,7 +3567,9 @@
           "currency": "VND"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 54.0,
           "width": 78.0,
@@ -3319,6 +3583,7 @@
         "category": "Pet > Food"
       },
       "attempts": 1,
+      "latency_ms": 1.4187439999204798,
       "fault_mode": null
     },
     {
@@ -3344,7 +3609,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 16.0,
           "width": 62.0,
@@ -3366,7 +3633,9 @@
           "currency": "CAD"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 16.0,
           "width": 62.0,
@@ -3380,6 +3649,7 @@
         "category": "Sports > Running"
       },
       "attempts": 1,
+      "latency_ms": 1.4061080000828952,
       "fault_mode": null
     },
     {
@@ -3405,7 +3675,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 11.0,
           "width": 39.0,
@@ -3427,7 +3699,9 @@
           "currency": "GBP"
         },
         "variants": [],
-        "attributes": {},
+        "attributes": {
+          "color": "Midnight"
+        },
         "dimensions": {
           "length": 11.0,
           "width": 39.0,
@@ -3441,6 +3715,7 @@
         "category": "Office > Desks"
       },
       "attempts": 1,
+      "latency_ms": 1.4510369999243267,
       "fault_mode": null
     },
     {
@@ -3479,7 +3754,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 52.0,
           "width": 52.0,
@@ -3514,7 +3791,9 @@
             "attributes": {}
           }
         ],
-        "attributes": {},
+        "attributes": {
+          "material": "Recycled nylon"
+        },
         "dimensions": {
           "length": 52.0,
           "width": 52.0,
@@ -3528,6 +3807,7 @@
         "category": "Garden > Tools"
       },
       "attempts": 1,
+      "latency_ms": 1.4494699998977012,
       "fault_mode": null
     }
   ]

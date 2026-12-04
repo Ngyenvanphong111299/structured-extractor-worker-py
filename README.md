@@ -122,8 +122,8 @@ From `make eval-mock` on Python 3.12 (committed snapshot: `evals/results/latest-
 | --- | ---: |
 | Cases | 55 |
 | Exact match | 55 (100.0%) |
-| Faults injected | 9 |
-| Faults recovered | 9 |
+| Faults injected | 12 |
+| Faults recovered | 12 |
 
 | Field | Accuracy |
 | --- | ---: |
@@ -139,7 +139,26 @@ From `make eval-mock` on Python 3.12 (committed snapshot: `evals/results/latest-
 
 ## Eval results (MiniMax live)
 
-> **Placeholder:** Run `make eval-minimax` with `MINIMAX_API_KEY` set and paste the summary table from `evals/results/latest-minimax.md` here after a live run.
+Official runner (`make eval-minimax`), **MiniMax-M3.1-Flash** at `https://api.minimax.io/v1`, **2026-12-04**, 55 cases. Live runs do **not** inject faults. Committed snapshot: `evals/results/minimax-live-2026-12-04.json`.
+
+| Metric | Value |
+| --- | ---: |
+| Exact match | 53 / 55 (96.36%) |
+| Macro field accuracy | 99.60% |
+| API errors | 0 (all cases succeeded on first attempt) |
+| Latency p50 / p95 (ms) | 2455 / 5964 |
+| Tokens (prompt + completion = total) | 33,910 + 12,978 = 46,888 |
+
+| Field | Accuracy |
+| --- | ---: |
+| brand, sku, price, variants, attributes, weight, category | 100% |
+| title | 54 / 55 |
+| dimensions | 54 / 55 |
+
+**Honest misses (2):**
+
+- **case_014** — Dropped the brand prefix from the title (`Series 14 Premium Item` vs gold `Lumen Desk Co Series 14 Premium Item`).
+- **case_054** — Swapped length and width in dimensions (39×11×16 cm vs gold 11×39×16 cm).
 
 ## License
 

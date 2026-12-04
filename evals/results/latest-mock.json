@@ -1,6 +1,6 @@
 {
   "provider": "mock",
-  "timestamp": "2026-12-04T03:43:39.011272+00:00",
+  "timestamp": "2026-12-04T03:51:49.006362+00:00",
   "n_cases": 55,
   "scored_cases": 55,
   "exact_match_count": 55,
@@ -19,10 +19,11 @@
   "field_accuracy_overall": 1.0,
   "faults_injected": 12,
   "faults_recovered": 12,
-  "latency_p50_ms": 1.4313860001493595,
-  "latency_p95_ms": 1232.7993472000571,
-  "latency_mean_ms": 128.13474899999372,
-  "elapsed_seconds": 7.05,
+  "latency_p50_ms": 1.3864380000541132,
+  "latency_p95_ms": 803.0078115999459,
+  "latency_mean_ms": 114.09233905453881,
+  "elapsed_seconds": 6.28,
+  "failures": [],
   "cases": [
     {
       "id": "case_001",
@@ -87,7 +88,7 @@
         "category": "Home > Furniture"
       },
       "attempts": 2,
-      "latency_ms": 4.665941999974166,
+      "latency_ms": 4.286625000077038,
       "fault_mode": "broken_json"
     },
     {
@@ -153,7 +154,7 @@
         "category": "Electronics > Audio"
       },
       "attempts": 2,
-      "latency_ms": 2.6558060000070327,
+      "latency_ms": 2.478030000020226,
       "fault_mode": "missing_fields"
     },
     {
@@ -219,7 +220,7 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
-      "latency_ms": 636.6208620000862,
+      "latency_ms": 512.4537639999289,
       "fault_mode": "429"
     },
     {
@@ -285,7 +286,7 @@
         "category": "Pet > Food"
       },
       "attempts": 1,
-      "latency_ms": 1435.012860000029,
+      "latency_ms": 1488.0460439999297,
       "fault_mode": "timeout"
     },
     {
@@ -377,7 +378,7 @@
         "category": "Sports > Running"
       },
       "attempts": 2,
-      "latency_ms": 2.6374349999969127,
+      "latency_ms": 2.789182000014989,
       "fault_mode": "broken_json"
     },
     {
@@ -443,7 +444,7 @@
         "category": "Office > Desks"
       },
       "attempts": 2,
-      "latency_ms": 3.076735000036024,
+      "latency_ms": 2.469768000082695,
       "fault_mode": "missing_fields"
     },
     {
@@ -509,7 +510,7 @@
         "category": "Garden > Tools"
       },
       "attempts": 1,
-      "latency_ms": 746.8463039999733,
+      "latency_ms": 495.4355879999639,
       "fault_mode": "429"
     },
     {
@@ -575,7 +576,7 @@
         "category": "Outdoor > Backpacks"
       },
       "attempts": 1,
-      "latency_ms": 1609.1247670000257,
+      "latency_ms": 1480.9672559999854,
       "fault_mode": "timeout"
     },
     {
@@ -631,7 +632,7 @@
         "category": "Home > Furniture"
       },
       "attempts": 2,
-      "latency_ms": 2.7676540000811656,
+      "latency_ms": 2.8781559999515594,
       "fault_mode": "broken_json"
     },
     {
@@ -723,7 +724,7 @@
         "category": "Electronics > Audio"
       },
       "attempts": 2,
-      "latency_ms": 2.691599000172573,
+      "latency_ms": 2.876321000030657,
       "fault_mode": "missing_fields"
     },
     {
@@ -779,7 +780,7 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
-      "latency_ms": 1178.3146600000691,
+      "latency_ms": 392.44169500011594,
       "fault_mode": "429"
     },
     {
@@ -845,7 +846,7 @@
         "category": "Pet > Food"
       },
       "attempts": 1,
-      "latency_ms": 1359.9302840000291,
+      "latency_ms": 1829.2308580000736,
       "fault_mode": "timeout"
     },
     {
@@ -911,7 +912,7 @@
         "category": "Sports > Running"
       },
       "attempts": 1,
-      "latency_ms": 1.5518760001214105,
+      "latency_ms": 1.3058980000550946,
       "fault_mode": null
     },
     {
@@ -977,7 +978,7 @@
         "category": "Office > Desks"
       },
       "attempts": 1,
-      "latency_ms": 1.4712459999373095,
+      "latency_ms": 1.4437400000133493,
       "fault_mode": null
     },
     {
@@ -1069,7 +1070,7 @@
         "category": "Garden > Tools"
       },
       "attempts": 1,
-      "latency_ms": 1.495996999892668,
+      "latency_ms": 1.5585260000534618,
       "fault_mode": null
     },
     {
@@ -1135,7 +1136,7 @@
         "category": "Outdoor > Backpacks"
       },
       "attempts": 1,
-      "latency_ms": 1.5032810001684993,
+      "latency_ms": 1.254016999837404,
       "fault_mode": null
     },
     {
@@ -1191,7 +1192,7 @@
         "category": "Home > Furniture"
       },
       "attempts": 1,
-      "latency_ms": 1.3875419999749283,
+      "latency_ms": 1.2239059999501478,
       "fault_mode": null
     },
     {
@@ -1247,7 +1248,7 @@
         "category": "Electronics > Audio"
       },
       "attempts": 1,
-      "latency_ms": 1.3767709999683575,
+      "latency_ms": 1.197347000015725,
       "fault_mode": null
     },
     {
@@ -1313,7 +1314,7 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
-      "latency_ms": 1.4313860001493595,
+      "latency_ms": 1.2140679998537962,
       "fault_mode": null
     },
     {
@@ -1405,7 +1406,7 @@
         "category": "Pet > Food"
       },
       "attempts": 1,
-      "latency_ms": 1.4936630000192963,
+      "latency_ms": 1.2243369999396236,
       "fault_mode": null
     },
     {
@@ -1461,7 +1462,7 @@
         "category": "Sports > Running"
       },
       "attempts": 1,
-      "latency_ms": 1.3946909998594492,
+      "latency_ms": 1.4195239998571196,
       "fault_mode": null
     },
     {
@@ -1517,7 +1518,7 @@
         "category": "Office > Desks"
       },
       "attempts": 1,
-      "latency_ms": 1.374128999941604,
+      "latency_ms": 1.5139120000640105,
       "fault_mode": null
     },
     {
@@ -1583,7 +1584,7 @@
         "category": "Garden > Tools"
       },
       "attempts": 1,
-      "latency_ms": 1.5986509999947884,
+      "latency_ms": 1.3864380000541132,
       "fault_mode": null
     },
     {
@@ -1639,7 +1640,7 @@
         "category": "Outdoor > Backpacks"
       },
       "attempts": 1,
-      "latency_ms": 1.3723019999360986,
+      "latency_ms": 1.420367000037004,
       "fault_mode": null
     },
     {
@@ -1731,7 +1732,7 @@
         "category": "Home > Furniture"
       },
       "attempts": 1,
-      "latency_ms": 1.4318839998850308,
+      "latency_ms": 1.294984000196564,
       "fault_mode": null
     },
     {
@@ -1797,7 +1798,7 @@
         "category": "Electronics > Audio"
       },
       "attempts": 1,
-      "latency_ms": 1.4147529998354003,
+      "latency_ms": 1.217110000197863,
       "fault_mode": null
     },
     {
@@ -1863,7 +1864,7 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
-      "latency_ms": 1.4145410000310221,
+      "latency_ms": 1.5390300000035495,
       "fault_mode": null
     },
     {
@@ -1929,7 +1930,7 @@
         "category": "Pet > Food"
       },
       "attempts": 1,
-      "latency_ms": 1.4243380001062178,
+      "latency_ms": 1.4988030000040453,
       "fault_mode": null
     },
     {
@@ -1995,7 +1996,7 @@
         "category": "Sports > Running"
       },
       "attempts": 1,
-      "latency_ms": 1.4238849998946534,
+      "latency_ms": 1.2948619998951472,
       "fault_mode": null
     },
     {
@@ -2087,7 +2088,7 @@
         "category": "Office > Desks"
       },
       "attempts": 1,
-      "latency_ms": 1.4310659998955089,
+      "latency_ms": 1.2621669998225116,
       "fault_mode": null
     },
     {
@@ -2153,7 +2154,7 @@
         "category": "Garden > Tools"
       },
       "attempts": 1,
-      "latency_ms": 1.4249640000798536,
+      "latency_ms": 1.2038540000958164,
       "fault_mode": null
     },
     {
@@ -2209,7 +2210,7 @@
         "category": "Outdoor > Backpacks"
       },
       "attempts": 1,
-      "latency_ms": 1.411000999951284,
+      "latency_ms": 1.1889340000834636,
       "fault_mode": null
     },
     {
@@ -2275,7 +2276,7 @@
         "category": "Home > Furniture"
       },
       "attempts": 1,
-      "latency_ms": 1.4218779999737308,
+      "latency_ms": 1.3459189999593946,
       "fault_mode": null
     },
     {
@@ -2341,7 +2342,7 @@
         "category": "Electronics > Audio"
       },
       "attempts": 1,
-      "latency_ms": 1.4001229999394127,
+      "latency_ms": 1.4193869999417075,
       "fault_mode": null
     },
     {
@@ -2433,7 +2434,7 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
-      "latency_ms": 1.445482000008269,
+      "latency_ms": 1.2777679999089742,
       "fault_mode": null
     },
     {
@@ -2489,7 +2490,7 @@
         "category": "Pet > Food"
       },
       "attempts": 1,
-      "latency_ms": 1.370143000031021,
+      "latency_ms": 1.4295930000116641,
       "fault_mode": null
     },
     {
@@ -2555,7 +2556,7 @@
         "category": "Sports > Running"
       },
       "attempts": 1,
-      "latency_ms": 1.4148490001844038,
+      "latency_ms": 1.3220079999882728,
       "fault_mode": null
     },
     {
@@ -2621,7 +2622,7 @@
         "category": "Office > Desks"
       },
       "attempts": 1,
-      "latency_ms": 1.4126180001312605,
+      "latency_ms": 1.436481999917305,
       "fault_mode": null
     },
     {
@@ -2677,7 +2678,7 @@
         "category": "Garden > Tools"
       },
       "attempts": 1,
-      "latency_ms": 1.4084950000778917,
+      "latency_ms": 1.538867000135724,
       "fault_mode": null
     },
     {
@@ -2759,7 +2760,7 @@
         "category": "Outdoor > Backpacks"
       },
       "attempts": 1,
-      "latency_ms": 2.9408799998691393,
+      "latency_ms": 2.3512370000844385,
       "fault_mode": null
     },
     {
@@ -2825,7 +2826,7 @@
         "category": "Home > Furniture"
       },
       "attempts": 1,
-      "latency_ms": 1.4668209998944803,
+      "latency_ms": 1.4589209999940067,
       "fault_mode": null
     },
     {
@@ -2881,7 +2882,7 @@
         "category": "Electronics > Audio"
       },
       "attempts": 1,
-      "latency_ms": 1.4051529999505874,
+      "latency_ms": 1.251568000043335,
       "fault_mode": null
     },
     {
@@ -2947,7 +2948,7 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
-      "latency_ms": 1.422755999783476,
+      "latency_ms": 1.3855289998900844,
       "fault_mode": null
     },
     {
@@ -3013,7 +3014,7 @@
         "category": "Pet > Food"
       },
       "attempts": 1,
-      "latency_ms": 1.428884000006292,
+      "latency_ms": 1.5352030000030936,
       "fault_mode": null
     },
     {
@@ -3105,7 +3106,7 @@
         "category": "Sports > Running"
       },
       "attempts": 1,
-      "latency_ms": 1.4711950000219076,
+      "latency_ms": 1.321935000078156,
       "fault_mode": null
     },
     {
@@ -3171,7 +3172,7 @@
         "category": "Office > Desks"
       },
       "attempts": 1,
-      "latency_ms": 1.3963309997961915,
+      "latency_ms": 1.2924299999212963,
       "fault_mode": null
     },
     {
@@ -3237,7 +3238,7 @@
         "category": "Garden > Tools"
       },
       "attempts": 1,
-      "latency_ms": 1.4031470000190893,
+      "latency_ms": 1.2512299999798415,
       "fault_mode": null
     },
     {
@@ -3293,7 +3294,7 @@
         "category": "Outdoor > Backpacks"
       },
       "attempts": 1,
-      "latency_ms": 1.3904830000228685,
+      "latency_ms": 1.4520819997869694,
       "fault_mode": null
     },
     {
@@ -3359,7 +3360,7 @@
         "category": "Home > Furniture"
       },
       "attempts": 1,
-      "latency_ms": 1.4243729999634525,
+      "latency_ms": 1.2783509998826048,
       "fault_mode": null
     },
     {
@@ -3451,7 +3452,7 @@
         "category": "Electronics > Audio"
       },
       "attempts": 1,
-      "latency_ms": 1.4475640000455314,
+      "latency_ms": 1.304213999901549,
       "fault_mode": null
     },
     {
@@ -3517,7 +3518,7 @@
         "category": "Kitchen > Cookware"
       },
       "attempts": 1,
-      "latency_ms": 1.4417859999866778,
+      "latency_ms": 1.3100310000027093,
       "fault_mode": null
     },
     {
@@ -3583,7 +3584,7 @@
         "category": "Pet > Food"
       },
       "attempts": 1,
-      "latency_ms": 1.4187439999204798,
+      "latency_ms": 1.2522320000698528,
       "fault_mode": null
     },
     {
@@ -3649,7 +3650,7 @@
         "category": "Sports > Running"
       },
       "attempts": 1,
-      "latency_ms": 1.4061080000828952,
+      "latency_ms": 1.2366139999357983,
       "fault_mode": null
     },
     {
@@ -3715,7 +3716,7 @@
         "category": "Office > Desks"
       },
       "attempts": 1,
-      "latency_ms": 1.4510369999243267,
+      "latency_ms": 1.3505819999863888,
       "fault_mode": null
     },
     {
@@ -3807,7 +3808,7 @@
         "category": "Garden > Tools"
       },
       "attempts": 1,
-      "latency_ms": 1.4494699998977012,
+      "latency_ms": 1.2613540000074863,
       "fault_mode": null
     }
   ]

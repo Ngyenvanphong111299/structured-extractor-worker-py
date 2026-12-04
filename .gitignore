@@ -12,3 +12,5 @@ dist/
 *.egg-info/
 .DS_Store
 evals/results/*minimax*
+!evals/results/minimax-live-2026-12-04.json
+!evals/results/minimax-live-2026-12-04.md

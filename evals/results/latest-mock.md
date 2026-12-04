@@ -5,7 +5,7 @@
 - Faults injected: **12**
 - Faults recovered: **12**
 - Latency p50 (ms): **1**
-- Latency p95 (ms): **1233**
+- Latency p95 (ms): **803**
 
 ## Field-level accuracy
 
@@ -20,3 +20,7 @@
 | title | 100.0% |
 | variants | 100.0% |
 | weight | 100.0% |
+
+## Failures
+
+None.

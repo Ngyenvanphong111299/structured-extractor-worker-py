@@ -15,8 +15,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from evals.scoring import (  # noqa: E402
     aggregate_field_scores,
     exact_match,
+    field_diff_lines,
     field_scores,
     load_gold,
+    product_to_comparable,
     summarize_markdown,
 )
 from evals.stats import TokenTrackingClient, percentile  # noqa: E402
@@ -110,6 +112,26 @@ async def run_eval(provider: str, fault_injection: bool) -> int:
     p50 = percentile(latencies, 50)
     p95 = percentile(latencies, 95)
 
+    failure_rows: list[dict] = []
+    for row in rows_out:
+        if row.get("error"):
+            failure_rows.append(
+                {"id": row["id"], "error": row.get("error"), "diffs": [f"error: {row['error']}"]}
+            )
+            continue
+        if not row.get("exact_match"):
+            pred_rec = load_gold(row["predicted"])
+            gold_rec = load_gold(row["gold"])
+            failure_rows.append(
+                {
+                    "id": row["id"],
+                    "diffs": field_diff_lines(
+                        product_to_comparable(pred_rec),
+                        product_to_comparable(gold_rec),
+                    ),
+                }
+            )
+
     summary: dict = {
         "provider": provider,
         "timestamp": datetime.now(UTC).isoformat(),
@@ -125,6 +147,7 @@ async def run_eval(provider: str, fault_injection: bool) -> int:
         "latency_p95_ms": p95,
         "latency_mean_ms": (sum(latencies) / len(latencies)) if latencies else None,
         "elapsed_seconds": round(elapsed, 2),
+        "failures": failure_rows,
         "cases": rows_out,
     }
 
@@ -160,6 +183,7 @@ async def run_eval(provider: str, fault_injection: bool) -> int:
             total_tokens_sum=summary.get("total_tokens_sum"),
             model=summary.get("model"),
             base_url=summary.get("base_url"),
+            failures=failure_rows,
         ),
         encoding="utf-8",
     )

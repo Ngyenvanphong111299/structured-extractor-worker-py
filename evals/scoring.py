@@ -75,6 +75,25 @@ def field_scores(pred: ProductRecord, gold: ProductRecord) -> dict[str, float]:
     return scores
 
 
+def field_diff_lines(pred: dict[str, Any], gold: dict[str, Any]) -> list[str]:
+    keys = [
+        "title",
+        "brand",
+        "sku",
+        "price",
+        "variants",
+        "attributes",
+        "dimensions",
+        "weight",
+        "category",
+    ]
+    lines: list[str] = []
+    for key in keys:
+        if pred.get(key) != gold.get(key):
+            lines.append(f"{key}: pred={pred.get(key)!r} gold={gold.get(key)!r}")
+    return lines
+
+
 def aggregate_field_scores(all_scores: list[dict[str, float]]) -> dict[str, float]:
     if not all_scores:
         return {}
@@ -97,6 +116,7 @@ def summarize_markdown(
     total_tokens_sum: int | None = None,
     model: str | None = None,
     base_url: str | None = None,
+    failures: list[dict[str, Any]] | None = None,
 ) -> str:
     lines = [
         f"# Eval results ({provider})",
@@ -131,5 +151,15 @@ def summarize_markdown(
     )
     for k, v in sorted(field_avg.items()):
         lines.append(f"| {k} | {v:.1%} |")
+    if failures is not None:
+        lines.extend(["", "## Failures", ""])
+        if not failures:
+            lines.append("None.")
+        else:
+            for row in failures:
+                diff_txt = "; ".join(row.get("diffs") or []) or row.get("error") or "unknown"
+                if len(diff_txt) > 500:
+                    diff_txt = diff_txt[:500] + "…"
+                lines.append(f"- **{row.get('id')}**: {diff_txt}")
     lines.append("")
     return "\n".join(lines)
